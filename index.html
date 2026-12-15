@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexicon & Syntax | C1–C2 Use of English Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Newsreader (Editorial Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        paper: '#FAF9F6',
+                        ink: '#18181B',
+                        accent: {
+                            DEFAULT: '#1E3A8A',
+                            light: '#3B82F6',
+                            subtle: '#EFF6FF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar and transitions */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.7);
+        }
+        .tab-active {
+            border-bottom: 2px solid #2563EB;
+            color: #1D4ED8;
+            font-weight: 600;
+        }
+        .dark .tab-active {
+            border-bottom: 2px solid #60A5FA;
+            color: #93C5FD;
+        }
+    </style>
+</head>
+<body class="bg-paper text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-paper/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-blue-900 dark:bg-blue-600 text-white flex items-center justify-center font-serif font-semibold text-xl shadow-sm">
+                    Æ
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg sm:text-xl font-semibold tracking-tight leading-none">Use of English Studio</h1>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">C1 Advanced & C2 Proficiency Reference</p>
+                </div>
+            </div>
+
+            <!-- Main Navigation Tabs (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1 bg-zinc-100 dark:bg-zinc-900 p-1 rounded-xl border border-zinc-200/80 dark:border-zinc-800">
+                <button onclick="switchMainView('pillars')" id="nav-pillars" class="main-nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all bg-white dark:bg-zinc-800 text-blue-700 dark:text-blue-300 shadow-sm">
+                    5 Core Pillars
+                </button>
+                <button onclick="switchMainView('drill')" id="nav-drill" class="main-nav-btn px-4 py-1.5 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 transition-all">
+                    Daily Drill & Timer
+                </button>
+                <button onclick="switchMainView('practice')" id="nav-practice" class="main-nav-btn px-4 py-1.5 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 transition-all">
+                    Practice Sets
+                </button>
+                <button onclick="switchMainView('log')" id="nav-log" class="main-nav-btn px-4 py-1.5 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 transition-all flex items-center gap-1.5">
+                    Error Log
+                    <span id="log-badge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">0</span>
+                </button>
+            </nav>
+
+            <!-- Right Actions: Theme Toggle -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleDarkMode()" aria-label="Toggle dark mode" class="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                    <!-- Sun icon -->
+                    <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <!-- Moon icon -->
+                    <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Bottom/Sub Navigation -->
+        <div class="md:hidden flex overflow-x-auto border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2 py-1.5 gap-1">
+            <button onclick="switchMainView('pillars')" id="mob-nav-pillars" class="mob-nav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">
+                5 Core Pillars
+            </button>
+            <button onclick="switchMainView('drill')" id="mob-nav-drill" class="mob-nav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                Daily Drill
+            </button>
+            <button onclick="switchMainView('practice')" id="mob-nav-practice" class="mob-nav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                Practice
+            </button>
+            <button onclick="switchMainView('log')" id="mob-nav-log" class="mob-nav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                Error Log (<span id="mob-log-badge">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: THE 5 CORE PILLARS STUDY DASHBOARD                -->
+        <!-- ========================================================= -->
+        <section id="view-pillars" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">Structural Reference</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold mt-1">High-Yield Focus Areas</h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1 max-w-2xl">
+                        Master subtle structural patterns, fixed lexical chunks, and register shifts rather than memorizing isolated grammar rules.
+                    </p>
+                </div>
+                <div class="relative w-full sm:w-64">
+                    <input type="text" id="pillar-search" oninput="filterPillarCards()" placeholder="Filter rules or examples..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+            </div>
+
+            <!-- Pillar Selector Pills -->
+            <div class="flex flex-wrap gap-2" id="pillar-tabs">
+                <button onclick="selectPillar(0)" class="pillar-tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-blue-900 text-white dark:bg-blue-600 shadow-sm transition-all">
+                    1. Collocations & Chunks
+                </button>
+                <button onclick="selectPillar(1)" class="pillar-tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+                    2. Inversion & Emphasis
+                </button>
+                <button onclick="selectPillar(2)" class="pillar-tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+                    3. Subtle Grammar Contrasts
+                </button>
+                <button onclick="selectPillar(3)" class="pillar-tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+                    4. Word Formation & Affixes
+                </button>
+                <button onclick="selectPillar(4)" class="pillar-tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all">
+                    5. Open Cloze Context Clues
+                </button>
+            </div>
+
+            <!-- Pillar Content Container -->
+            <div id="pillar-content" class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: DAILY DRILL WORKFLOW & 15-MINUTE TIMER            -->
+        <!-- ========================================================= -->
+        <section id="view-drill" class="hidden space-y-6">
+            <div class="border-b border-zinc-200 dark:border-zinc-800 pb-5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">Deliberate Practice</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold mt-1">Daily Drill Workflow</h2>
+                <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                    Follow the 4-stage deliberate practice cycle to convert passive recognition into exam-ready accuracy.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left Column: 15-Minute Countdown Timer Card -->
+                <div class="lg:col-span-1 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Strict Drill Timer</span>
+                            <span id="timer-status-badge" class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">Ready</span>
+                        </div>
+                        
+                        <div class="my-8 text-center">
+                            <div id="timer-display" class="font-mono text-5xl sm:text-6xl font-bold tracking-tight text-zinc-900 dark:text-white">
+                                15:00
+                            </div>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-2">Recommended: 15–20 mins per timed set</p>
+                        </div>
+
+                        <!-- Preset Duration Pills -->
+                        <div class="flex justify-center gap-2 mb-6">
+                            <button onclick="setTimerDuration(10)" class="px-3 py-1 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800">10m</button>
+                            <button onclick="setTimerDuration(15)" class="px-3 py-1 text-xs font-medium rounded-lg border border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300">15m</button>
+                            <button onclick="setTimerDuration(20)" class="px-3 py-1 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800">20m</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button id="timer-toggle-btn" onclick="toggleTimer()" class="col-span-2 py-3 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-medium text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Start Drill Timer</span>
+                        </button>
+                        <button onclick="resetTimer()" class="col-span-2 py-2 px-4 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium text-zinc-600 dark:text-zinc-300 transition-colors">
+                            Reset Timer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: 4-Step Interactive Workflow Checklist -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-semibold text-base">Session Checklist</h3>
+                        <button onclick="resetChecklist()" class="text-xs text-blue-700 dark:text-blue-400 hover:underline">Reset Steps</button>
+                    </div>
+
+                    <!-- Step 1 -->
+                    <label class="block cursor-pointer group">
+                        <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 group-hover:border-blue-400 dark:group-hover:border-blue-600 transition-all flex items-start gap-4">
+                            <input type="checkbox" onchange="updateDrillProgress()" class="drill-checkbox mt-1 w-5 h-5 rounded border-zinc-300 text-blue-700 focus:ring-blue-500">
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-semibold text-zinc-900 dark:text-zinc-100">1. Diagnose Error Patterns on Timed Sets</span>
+                                    <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300">15–20 min</span>
+                                </div>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+                                    Complete a short open-cloze, key-word transformation, or word-formation set under a strict timer. Mark every item where you guessed or hesitated, even if your guess happened to be right.
+                                </p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <!-- Step 2 -->
+                    <label class="block cursor-pointer group">
+                        <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 group-hover:border-blue-400 dark:group-hover:border-blue-600 transition-all flex items-start gap-4">
+                            <input type="checkbox" onchange="updateDrillProgress()" class="drill-checkbox mt-1 w-5 h-5 rounded border-zinc-300 text-blue-700 focus:ring-blue-500">
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-semibold text-zinc-900 dark:text-zinc-100">2. Classify Each Miss by Grammar or Lexical Rule</span>
+                                    <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">Mandatory</span>
+                                </div>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+                                    Sort every mistake and lucky guess into a specific category: collocation, phrasal verb, preposition, inversion, conditional/tense, or word formation. Write down the exact rule in your Error Log.
+                                </p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <!-- Step 3 -->
+                    <label class="block cursor-pointer group">
+                        <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 group-hover:border-blue-400 dark:group-hover:border-blue-600 transition-all flex items-start gap-4">
+                            <input type="checkbox" onchange="updateDrillProgress()" class="drill-checkbox mt-1 w-5 h-5 rounded border-zinc-300 text-blue-700 focus:ring-blue-500">
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-semibold text-zinc-900 dark:text-zinc-100">3. Write Original Sentences Using Target Structures</span>
+                                    <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Active Output</span>
+                                </div>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+                                    Produce two or three natural sentences applying the exact structure or collocation you missed. Check register, dependent prepositions, and word order.
+                                </p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <!-- Step 4 -->
+                    <label class="block cursor-pointer group">
+                        <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 group-hover:border-blue-400 dark:group-hover:border-blue-600 transition-all flex items-start gap-4">
+                            <input type="checkbox" onchange="updateDrillProgress()" class="drill-checkbox mt-1 w-5 h-5 rounded border-zinc-300 text-blue-700 focus:ring-blue-500">
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-semibold text-zinc-900 dark:text-zinc-100">4. Review Missed Items on Spaced Intervals</span>
+                                    <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300">Day 1, Day 3, Day 7</span>
+                                </div>
+                                <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+                                    Re-test your personal error log without looking at the answers first. Retire a rule only after getting it right cleanly across separate sessions.
+                                </p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <!-- Progress Bar -->
+                    <div class="bg-white dark:bg-zinc-900 p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex items-center gap-4">
+                        <div class="flex-1 bg-zinc-100 dark:bg-zinc-800 h-2.5 rounded-full overflow-hidden">
+                            <div id="drill-progress-bar" class="bg-blue-700 dark:bg-blue-500 h-full w-0 transition-all duration-300"></div>
+                        </div>
+                        <span id="drill-progress-text" class="text-xs font-semibold text-zinc-600 dark:text-zinc-300">0 / 4 Completed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: INTERACTIVE PRACTICE SETS                         -->
+        <!-- ========================================================= -->
+        <section id="view-practice" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">Exam Simulation</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold mt-1">Interactive Practice Sets</h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                        Complete each exercise and check your answers for instant rule breakdowns. Log any tricky items directly to your Error Log.
+                    </p>
+                </div>
+
+                <!-- Score Summary Pill -->
+                <div class="flex items-center gap-3 bg-white dark:bg-zinc-900 px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm">
+                    <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Session Score:</span>
+                    <span id="practice-score" class="text-sm font-bold text-blue-700 dark:text-blue-400">0 / 17</span>
+                </div>
+            </div>
+
+            <!-- Practice Part Sub-Tabs -->
+            <div class="flex border-b border-zinc-200 dark:border-zinc-800 gap-6 overflow-x-auto">
+                <button onclick="switchPracticePart('open-cloze')" id="ptab-open-cloze" class="practice-tab pb-3 text-sm font-semibold tab-active whitespace-nowrap">
+                    Part 2: Open Cloze (6)
+                </button>
+                <button onclick="switchPracticePart('word-formation')" id="ptab-word-formation" class="practice-tab pb-3 text-sm font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 whitespace-nowrap">
+                    Part 3: Word Formation (6)
+                </button>
+                <button onclick="switchPracticePart('transformations')" id="ptab-transformations" class="practice-tab pb-3 text-sm font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 whitespace-nowrap">
+                    Part 4: Key-Word Transformations (5)
+                </button>
+            </div>
+
+            <!-- Exercise Containers -->
+            <div id="practice-container" class="space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 4: ERROR & LUCKY-GUESS LOG                           -->
+        <!-- ========================================================= -->
+        <section id="view-log" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Spaced Repetition & Diagnosis</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold mt-1">Error & Lucky-Guess Log</h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                        A lucky guess is a gap waiting to fail on test day. Record both misses and uncertain hits, then test yourself without peeking.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleQuizMode()" id="quiz-mode-btn" class="px-4 py-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors">
+                        Hide Answers (Self-Test)
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Add New Item Form -->
+                <div class="lg:col-span-1 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 shadow-sm h-fit">
+                    <h3 class="font-semibold text-base mb-4">Log Missed or Lucky-Guess Item</h3>
+                    <form id="error-log-form" onsubmit="addErrorLogItem(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">Type</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="entryType" value="Miss" checked class="sr-only peer">
+                                    <div class="text-center py-1.5 px-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 peer-checked:bg-red-50 peer-checked:border-red-300 peer-checked:text-red-700 dark:peer-checked:bg-red-950/50 dark:peer-checked:border-red-800 dark:peer-checked:text-red-300">
+                                        Missed Item
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="entryType" value="Lucky Guess" class="sr-only peer">
+                                    <div class="text-center py-1.5 px-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 peer-checked:bg-amber-50 peer-checked:border-amber-300 peer-checked:text-amber-700 dark:peer-checked:bg-amber-950/50 dark:peer-checked:border-amber-800 dark:peer-checked:text-amber-300">
+                                        Lucky Guess
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">Grammar / Lexical Category</label>
+                            <select id="log-category" class="w-full px-3 py-2 text-sm rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="Collocation">Collocation & Fixed Chunk</option>
+                                <option value="Preposition">Dependent Preposition</option>
+                                <option value="Inversion">Inversion & Emphasis</option>
+                                <option value="Subtle Grammar">Subtle Grammar Contrast</option>
+                                <option value="Word Formation">Word Formation & Affix</option>
+                                <option value="Open Cloze Linker">Open Cloze / Linker</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">Sentence Prompt (Use ___ for gap)</label>
+                            <input type="text" id="log-prompt" required placeholder="e.g., Success is contingent ___ your effort." class="w-full px-3 py-2 text-sm rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">Correct Answer</label>
+                            <input type="text" id="log-answer" required placeholder="e.g., on / upon" class="w-full px-3 py-2 text-sm rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1">Rule / Pattern Note</label>
+                            <textarea id="log-rule" rows="2" required placeholder="e.g., Adjective 'contingent' takes preposition 'on/upon' (meaning dependent on)." class="w-full px-3 py-2 text-sm rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-medium shadow-sm transition-colors">
+                            + Save to Error Log
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Filter & Logged Cards -->
+                <div class="lg:col-span-2 space-y-4">
+                    <!-- Filter Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-zinc-900 p-3 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+                        <div class="flex flex-wrap gap-1.5" id="log-filters">
+                            <button onclick="filterErrorLog('All')" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">All</button>
+                            <button onclick="filterErrorLog('Collocation')" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800">Collocation</button>
+                            <button onclick="filterErrorLog('Preposition')" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800">Preposition</button>
+                            <button onclick="filterErrorLog('Inversion')" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800">Inversion</button>
+                            <button onclick="filterErrorLog('Subtle Grammar')" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800">Subtle Grammar</button>
+                            <button onclick="filterErrorLog('Word Formation')" class="log-filter-btn px-3 py-1 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800">Word Formation</button>
+                        </div>
+                    </div>
+
+                    <!-- Cards List -->
+                    <div id="error-log-list" class="space-y-3">
+                        <!-- Dynamically rendered -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-200 dark:border-zinc-800 py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+            <p>C1–C2 Use of English Essentials & Practice Studio</p>
+            <p>Tip: Log both misses and lucky guesses to eliminate blind spots.</p>
+        </div>
+    </footer>
+
+    <!-- Application Data & Logic -->
+    <script>
+        // ==========================================
+        // 1. DATA: 5 CORE PILLARS REFERENCE CARDS
+        // ==========================================
+        const PILLARS_DATA = [
+            {
+                id: 0,
+                title: "Collocations & Fixed Chunks",
+                cards: [
+                    {
+                        category: "Verb + Noun Collocations",
+                        rule: "High-level English relies on idiomatic verb-noun pairings rather than literal translations.",
+                        items: [
+                            { phrase: "draw a parallel (between)", example: "Analysts frequently draw a parallel between the 1929 crash and modern bubbles." },
+                            { phrase: "mount a challenge / campaign", example: "The opposition failed to mount a credible challenge to the incumbent." },
+                            { phrase: "exert influence (over/on)", example: "Lobbyists continue to exert considerable influence over regulatory policy." },
+                            { phrase: "alleviate symptoms / poverty", example: "The new medication helps alleviate symptoms without causing drowsiness." }
+                        ]
+                    },
+                    {
+                        category: "Verb + Dependent Preposition",
+                        rule: "Memorize verbs together with their mandatory prepositions to avoid open-cloze traps.",
+                        items: [
+                            { phrase: "culminate in", example: "Months of tense negotiations culminated in a landmark trade agreement." },
+                            { phrase: "stem from", example: "Most of the software glitches stem from an outdated database architecture." },
+                            { phrase: "abide by", example: "All participating institutions must strictly abide by the ethical guidelines." },
+                            { phrase: "attribute [X] to [Y]", example: "Historians attribute the empire's rapid collapse to severe economic overreach." }
+                        ]
+                    },
+                    {
+                        category: "Adjective + Preposition",
+                        rule: "Adjectives in formal registers take strict prepositional complements.",
+                        items: [
+                            { phrase: "prone to", example: "Coastal infrastructure is increasingly prone to storm surge damage." },
+                            { phrase: "conducive to", example: "An open-plan office is rarely conducive to deep, uninterrupted focus." },
+                            { phrase: "devoid of", example: "The committee's statement was completely devoid of concrete solutions." },
+                            { phrase: "inherent in", example: "Investors must weigh the risks inherent in emerging markets." }
+                        ]
+                    },
+                    {
+                        category: "Fixed Prepositional Frames",
+                        rule: "Multi-word prepositional chunks act as single grammatical units.",
+                        items: [
+                            { phrase: "with a view to + -ing", example: "The firm acquired the startup with a view to expanding into Asia." },
+                            { phrase: "at the expense of", example: "Rapid growth should not come at the expense of product quality." },
+                            { phrase: "in light of", example: "In light of recent findings, the board has revised its safety protocol." },
+                            { phrase: "by no means", example: "The outcome of the trial is by no means a foregone conclusion." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 1,
+                title: "Inversion & Emphasis",
+                cards: [
+                    {
+                        category: "Negative & Restrictive Adverbials",
+                        rule: "Fronting negative or limiting adverbs triggers auxiliary-before-subject word order (question syntax).",
+                        items: [
+                            { phrase: "Seldom / Rarely + aux + S + V", example: "Seldom have I encountered such a persuasive empirical argument." },
+                            { phrase: "Little + did/does + S + know/realize", example: "Little did they realize that the merger would spark an antitrust inquiry." },
+                            { phrase: "Under no circumstances + aux + S", example: "Under no circumstances should confidential files be left unattended." },
+                            { phrase: "On no account + aux + S", example: "On no account must this valve be opened while the system is pressurized." }
+                        ]
+                    },
+                    {
+                        category: "Correlative Time & Addition Frames",
+                        rule: "Watch the exact pairing word ('than' vs. 'when') as well as the inverted clause.",
+                        items: [
+                            { phrase: "No sooner had + S + pp ... than", example: "No sooner had the lecture begun than the power went out." },
+                            { phrase: "Hardly / Scarcely had + S + pp ... when", example: "Hardly had we signed the lease when the landlord announced renovations." },
+                            { phrase: "Not only + aux + S + V ... but also", example: "Not only did she win the fellowship, but she also published two papers." }
+                        ]
+                    },
+                    {
+                        category: "Phrases with 'Only' & 'Not until'",
+                        rule: "Inversion occurs in the MAIN clause, not inside the subordinate time/prepositional phrase.",
+                        items: [
+                            { phrase: "Not until + [time/clause] + aux + S", example: "Not until the audit was completed did the discrepancy come to light." },
+                            { phrase: "Only by + -ing + aux + S", example: "Only by pooling our resources can we meet the Q4 deadline." },
+                            { phrase: "Only after + [noun/clause] + aux + S", example: "Only after the dust had settled were we able to assess the damage." }
+                        ]
+                    },
+                    {
+                        category: "Inverted Conditionals (Formal)",
+                        rule: "Omit 'if' and invert 'Were', 'Had', or 'Should' for formal C1–C2 register.",
+                        items: [
+                            { phrase: "Had + S + past participle (3rd/Mixed)", example: "Had I known about the traffic delay, I would have taken the express train." },
+                            { phrase: "Were + S + to-infinitive (2nd)", example: "Were the company to default, thousands of jobs would be jeopardized." },
+                            { phrase: "Should + S + bare infinitive (1st)", example: "Should you require any further assistance, please do not hesitate to ask." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Subtle Grammar Contrasts",
+                cards: [
+                    {
+                        category: "The Mandative Subjunctive",
+                        rule: "After verbs/adjectives of urgency or recommendation (insist, demand, vital, essential), use the bare infinitive.",
+                        items: [
+                            { phrase: "insist / demand that + S + [bare inf.]", example: "The board demanded that the CEO resign with immediate effect." },
+                            { phrase: "vital / imperative that + S + be + pp", example: "It is imperative that all data be anonymized prior to publication." },
+                            { phrase: "Negative subjunctive: not + [bare inf.]", example: "The doctor recommended that he not resume strenuous exercise yet." }
+                        ]
+                    },
+                    {
+                        category: "Past Modal Nuance",
+                        rule: "Distinguish between unnecessary actions that WERE performed vs. those that were NOT.",
+                        items: [
+                            { phrase: "needn't have + past participle", example: "You needn't have printed the report—everyone is reading it on tablets. (You did it anyway)" },
+                            { phrase: "didn't need to + infinitive", example: "I didn't need to wake up early because the morning lecture was canceled. (So I slept in)" },
+                            { phrase: "could have + pp vs. might have + pp", example: "She could have won easily, had she not tripped on the final hurdle." }
+                        ]
+                    },
+                    {
+                        category: "Mixed Conditionals",
+                        rule: "Link past causes to present states, or permanent traits to past outcomes.",
+                        items: [
+                            { phrase: "Past Condition -> Present Result", example: "If I had taken that scholarship in 2022, I would be living in Zurich now." },
+                            { phrase: "Present State -> Past Result", example: "If he weren't so risk-averse, he would have invested in the seed round." }
+                        ]
+                    },
+                    {
+                        category: "Participle Clauses & 'As' vs 'Like'",
+                        rule: "Use participle clauses for concise cause/time links; distinguish role ('as') from similarity ('like').",
+                        items: [
+                            { phrase: "Having + past participle (Perfect)", example: "Having exhausted all diplomatic channels, the council imposed sanctions." },
+                            { phrase: "As (role/function) vs. Like (comparison)", example: "Working as a mediator requires neutrality; acting like a judge alienates parties." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Word Formation & Affixes",
+                cards: [
+                    {
+                        category: "Negative Prefixes",
+                        rule: "Choose the exact negative prefix dictated by etymology and initial consonant.",
+                        items: [
+                            { phrase: "il- (before l) / ir- (before r)", example: "illegible handwriting, irreversible damage, irrelevant remark, illicit trade" },
+                            { phrase: "im- (before m, p, b)", example: "impartial observer, impeccable timing, plausible -> implausible" },
+                            { phrase: "dis- / mis- / un-", example: "disproportionate impact, misconception, unprecedented scale" }
+                        ]
+                    },
+                    {
+                        category: "Internal Vowel & Consonant Shifts",
+                        rule: "Watch out for spelling mutations when converting verbs to nouns or adjectives.",
+                        items: [
+                            { phrase: "Maintain -> Maintenance", example: "Preventative maintenance reduces long-term operational costs." },
+                            { phrase: "Perceive -> Perception / Perceptive", example: "She offered a remarkably perceptive critique of the novel." },
+                            { phrase: "Exceed -> Excess / Excessive / Exceedingly", example: "The terrain proved exceedingly difficult to navigate in winter." },
+                            { phrase: "Deep -> Depth -> Deepen", example: "The breadth and depth of the archive astonished researchers." }
+                        ]
+                    },
+                    {
+                        category: "High-Frequency Abstract Noun Suffixes",
+                        rule: "Recognize when a gap requires an abstract concept noun (-ance, -ence, -ity, -ship, -hood).",
+                        items: [
+                            { phrase: "-ence / -ance", example: "abundant -> abundance, coherent -> coherence, reluctant -> reluctance" },
+                            { phrase: "-ity / -ety", example: "scarce -> scarcity, diverse -> diversity, anxious -> anxiety" },
+                            { phrase: "-shortage / -drawback / -outbreak", example: "Compounds formed from phrasal verbs (e.g., break out -> outbreak)." }
+                        ]
+                    },
+                    {
+                        category: "Adverbial Modifiers in Context",
+                        rule: "Adverbs frequently modify adjectives, past participles, or entire clauses.",
+                        items: [
+                            { phrase: "Increasingly / Undeniably / Arguably", example: "It is increasingly evident that fossil fuel subsidies are unsustainable." },
+                            { phrase: "Inadvertently / Reluctantly", example: "The memo inadvertently disclosed confidential salary bands." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Open Cloze Context Clues",
+                cards: [
+                    {
+                        category: "Concessive & Contrast Linkers",
+                        rule: "Check what grammatical structure follows the gap (noun phrase, adjective, or full clause).",
+                        items: [
+                            { phrase: "Albeit (+ adjective / adverbial phrase)", example: "The recovery has been steady, albeit slower than economists predicted." },
+                            { phrase: "Notwithstanding / Despite (+ noun)", example: "The flight departed on schedule, notwithstanding the severe gale." },
+                            { phrase: "Whereas / While (+ full clause)", example: "Urban districts saw rapid growth, whereas rural areas stagnated." }
+                        ]
+                    },
+                    {
+                        category: "Advanced Relative Pronouns",
+                        rule: "Look for prepositions preceding the gap or possession links.",
+                        items: [
+                            { phrase: "Whereby (= by which)", example: "They devised a system whereby employees can swap shifts online." },
+                            { phrase: "Preposition + whom / which", example: "The candidates, none of whom had prior experience, performed admirably." },
+                            { phrase: "Whose (possession for people & things)", example: "A theory whose core assumptions have never been empirically tested." }
+                        ]
+                    },
+                    {
+                        category: "Determiners & Quantifiers",
+                        rule: "Check subject-verb agreement and countability.",
+                        items: [
+                            { phrase: "Neither / Either / None", example: "Neither of the proposed amendments addresses the underlying flaw." },
+                            { phrase: "Little / Few (negative) vs. A little / A few", example: "There is little point in appealing the verdict without new evidence." }
+                        ]
+                    },
+                    {
+                        category: "Conditional & Purpose Conjunctions",
+                        rule: "Identify logical relationships across two clauses.",
+                        items: [
+                            { phrase: "Provided / Providing (that)", example: "You may borrow the equipment, provided you return it by noon." },
+                            { phrase: "Inasmuch as / Insofar as", example: "The study is valuable insofar as it highlights regional disparities." },
+                            { phrase: "So as to / In order to", example: "We staggered the launch so as to avoid overwhelming the servers." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. DATA: INTERACTIVE PRACTICE SETS
+        // ==========================================
+        const PRACTICE_DATA = {
+            "open-cloze": [
+                {
+                    id: "oc-1",
+                    before: "The new policy was introduced",
+                    after: "a view to reducing administrative bottlenecks across all departments.",
+                    answers: ["with"],
+                    category: "Collocation",
+                    explanation: "Fixed prepositional phrase: 'with a view to + -ing' (meaning with the intention or goal of)."
+                },
+                {
+                    id: "oc-2",
+                    before: "",
+                    after: "sooner had the CEO finished her opening remarks than shareholders began questioning the merger.",
+                    answers: ["no"],
+                    category: "Inversion",
+                    explanation: "Negative inversion frame: 'No sooner had + subject + past participle ... than'."
+                },
+                {
+                    id: "oc-3",
+                    before: "The research findings,",
+                    after: "groundbreaking in theory, proved difficult to replicate in clinical trials.",
+                    answers: ["albeit", "although", "though"],
+                    category: "Open Cloze Linker",
+                    explanation: "'Albeit' (meaning 'although') is used concisely before an adjective or adverbial phrase without a finite verb."
+                },
+                {
+                    id: "oc-4",
+                    before: "Success in this role is largely contingent",
+                    after: "your ability to negotiate under tight deadlines.",
+                    answers: ["on", "upon"],
+                    category: "Preposition",
+                    explanation: "Dependent preposition: 'contingent on/upon' means dependent on."
+                },
+                {
+                    id: "oc-5",
+                    before: "She decided to take the train rather than fly,",
+                    after: "made the journey considerably more relaxing.",
+                    answers: ["which"],
+                    category: "Subtle Grammar",
+                    explanation: "Non-defining relative pronoun 'which' refers back to the entire preceding clause (taking the train rather than flying)."
+                },
+                {
+                    id: "oc-6",
+                    before: "The museum remained open throughout the renovations,",
+                    after: "the noise and disruption caused by the builders.",
+                    answers: ["despite", "notwithstanding"],
+                    category: "Open Cloze Linker",
+                    explanation: "Preposition of contrast ('despite' or 'notwithstanding') followed directly by a noun phrase."
+                }
+            ],
+            "word-formation": [
+                {
+                    id: "wf-1",
+                    before: "The witness gave a remarkably clear and",
+                    after: "account of the incident.",
+                    root: "PERCEIVE",
+                    answers: ["perceptive"],
+                    category: "Word Formation",
+                    explanation: "Adjective required to modify 'account'. 'Perceptive' means having or showing keen insight."
+                },
+                {
+                    id: "wf-2",
+                    before: "Due to",
+                    after: "weather conditions, the expedition had to be postponed indefinitely.",
+                    root: "FAVOUR",
+                    answers: ["unfavourable", "unfavorable"],
+                    category: "Word Formation",
+                    explanation: "Context requires a negative adjective ('unfavourable') to explain why the expedition was postponed."
+                },
+                {
+                    id: "wf-3",
+                    before: "Regular",
+                    after: "of the machinery is essential to prevent costly breakdowns.",
+                    root: "MAINTAIN",
+                    answers: ["maintenance"],
+                    category: "Word Formation",
+                    explanation: "Noun required as the subject. Note the internal vowel shift from 'maintain' to 'mainten-'."
+                },
+                {
+                    id: "wf-4",
+                    before: "His comments were widely criticized for being entirely",
+                    after: "to the discussion at hand.",
+                    root: "RELEVANT",
+                    answers: ["irrelevant"],
+                    category: "Word Formation",
+                    explanation: "Negative prefix 'ir-' is used before root words beginning with 'r'."
+                },
+                {
+                    id: "wf-5",
+                    before: "The documentary sheds light on the",
+                    after: "of wealth in major metropolitan areas.",
+                    root: "DISTRIBUTE",
+                    answers: ["distribution"],
+                    category: "Word Formation",
+                    explanation: "Noun required after the definite article 'the' ('distribution')."
+                },
+                {
+                    id: "wf-6",
+                    before: "It is",
+                    after: "clear that current energy consumption levels are unsustainable.",
+                    root: "INCREASE",
+                    answers: ["increasingly"],
+                    category: "Word Formation",
+                    explanation: "Adverb ('increasingly') required to modify the adjective 'clear'."
+                }
+            ],
+            "transformations": [
+                {
+                    id: "kt-1",
+                    original: "You shouldn't sign the contract under any circumstances without consulting a lawyer first.",
+                    keyword: "NO",
+                    prefix: "Under",
+                    suffix: "sign the contract without consulting a lawyer first.",
+                    answers: ["no circumstances should you"],
+                    category: "Inversion",
+                    explanation: "Fronting a negative adverbial phrase ('Under no circumstances') triggers auxiliary-subject inversion ('should you')."
+                },
+                {
+                    id: "kt-2",
+                    original: "It was unnecessary for you to bring so much food to the picnic, as we already had plenty.",
+                    keyword: "NEED",
+                    prefix: "You",
+                    suffix: "so much food to the picnic, as we already had plenty.",
+                    answers: ["needn't have brought", "need not have brought"],
+                    category: "Subtle Grammar",
+                    explanation: "'Needn't have + past participle' expresses an action that was performed in the past despite being unnecessary."
+                },
+                {
+                    id: "kt-3",
+                    original: "I didn't realize how difficult the course would be until I started attending the lectures.",
+                    keyword: "DID",
+                    prefix: "Not until I started attending the lectures",
+                    suffix: "how difficult the course would be.",
+                    answers: ["did i realize", "did i realise"],
+                    category: "Inversion",
+                    explanation: "Fronting 'Not until + time clause' requires subject-auxiliary inversion in the main clause ('did I realize')."
+                },
+                {
+                    id: "kt-4",
+                    original: "The board strongly recommended that the company should revise its data privacy policy immediately.",
+                    keyword: "BE",
+                    prefix: "The board strongly recommended that the company's data privacy policy",
+                    suffix: "immediately.",
+                    answers: ["be revised"],
+                    category: "Subtle Grammar",
+                    explanation: "Passive mandative subjunctive structure after verbs of recommendation: 'recommended that [subject] + be + past participle'."
+                },
+                {
+                    id: "kt-5",
+                    original: "If I hadn't missed my connecting flight yesterday, I would be in Tokyo right now.",
+                    keyword: "CAUGHT",
+                    prefix: "Had",
+                    suffix: "connecting flight yesterday, I would be in Tokyo right now.",
+                    answers: ["i caught my", "i caught the"],
+                    category: "Inversion",
+                    explanation: "Inverted mixed conditional: 'Had + subject + past participle' replaces 'If + subject + had + past participle'."
+                }
+            ]
+        };
+
+        // ==========================================
+        // 3. STATE MANAGEMENT
+        // ==========================================
+        let currentPillarIndex = 0;
+        let currentPracticePart = "open-cloze";
+        let userAnswers = {};
+        let checkedItems = {};
+
+        // Timer state
+        let timerSeconds = 15 * 60;
+        let defaultDurationMinutes = 15;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        // Error Log state (persisted in localStorage)
+        let errorLogItems = [];
+        let currentLogFilter = "All";
+        let isQuizModeHidden = false;
+
+        // ==========================================
+        // 4. INITIALIZATION & THEME
+        // ==========================================
+        window.onload = function() {
+            // Check saved theme
+            if (localStorage.getItem('uoe_theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+
+            // Load error log from localStorage or seed with 2 helpful examples
+            const savedLog = localStorage.getItem('uoe_error_log');
+            if (savedLog) {
+                try {
+                    errorLogItems = JSON.parse(savedLog);
+                } catch (e) {
+                    errorLogItems = [];
+                }
+            } else {
+                errorLogItems = [
+                    {
+                        id: "seed-1",
+                        type: "Lucky Guess",
+                        category: "Collocation",
+                        prompt: "The policy was introduced ___ a view to cutting costs.",
+                        answer: "with",
+                        rule: "Fixed phrase: 'with a view to + -ing' (meaning with the intention of).",
+                        date: "Sample Entry"
+                    },
+                    {
+                        id: "seed-2",
+                        type: "Miss",
+                        category: "Inversion",
+                        prompt: "Not until the audit ended ___ (they / realize) the error.",
+                        answer: "did they realize",
+                        rule: "Fronting 'Not until + clause' forces auxiliary-subject inversion in the main clause.",
+                        date: "Sample Entry"
+                    }
+                ];
+                saveErrorLog();
+            }
+
+            // Render initial views
+            selectPillar(0);
+            renderPracticePart("open-cloze");
+            renderErrorLog();
+            updateLogBadges();
+        };
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('uoe_theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'success' 
+                ? 'bg-emerald-900 text-white border-emerald-700' 
+                : type === 'amber'
+                ? 'bg-amber-900 text-white border-amber-700'
+                : 'bg-zinc-900 dark:bg-zinc-800 text-white border-zinc-700';
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-medium flex items-center gap-2 transition-all transform translate-y-2 opacity-0 ${colors}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ==========================================
+        // 5. MAIN NAVIGATION
+        // ==========================================
+        function switchMainView(viewName) {
+            const views = ['pillars', 'drill', 'practice', 'log'];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+                
+                // Desktop button styling
+                const btn = document.getElementById(`nav-${v}`);
+                if (btn) {
+                    btn.className = "main-nav-btn px-4 py-1.5 rounded-lg text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 transition-all flex items-center gap-1.5";
+                }
+                // Mobile button styling
+                const mobBtn = document.getElementById(`mob-nav-${v}`);
+                if (mobBtn) {
+                    mobBtn.className = "mob-nav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400";
+                }
+            });
+
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+            const activeBtn = document.getElementById(`nav-${viewName}`);
+            if (activeBtn) {
+                activeBtn.className = "main-nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all bg-white dark:bg-zinc-800 text-blue-700 dark:text-blue-300 shadow-sm flex items-center gap-1.5";
+            }
+            const activeMobBtn = document.getElementById(`mob-nav-${viewName}`);
+            if (activeMobBtn) {
+                activeMobBtn.className = "mob-nav-btn flex-1 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300";
+            }
+        }
+
+        // ==========================================
+        // 6. VIEW 1: 5 CORE PILLARS LOGIC
+        // ==========================================
+        function selectPillar(index) {
+            currentPillarIndex = index;
+            const buttons = document.querySelectorAll('.pillar-tab-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = "pillar-tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-blue-900 text-white dark:bg-blue-600 shadow-sm transition-all";
+                } else {
+                    btn.className = "pillar-tab-btn px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all";
+                }
+            });
+            document.getElementById('pillar-search').value = '';
+            renderPillarCards(PILLARS_DATA[index].cards);
+        }
+
+        function filterPillarCards() {
+            const query = document.getElementById('pillar-search').value.toLowerCase().trim();
+            if (!query) {
+                renderPillarCards(PILLARS_DATA[currentPillarIndex].cards);
+                return;
+            }
+            // Search across all pillars when typing
+            const matchedCards = [];
+            PILLARS_DATA.forEach(pillar => {
+                pillar.cards.forEach(card => {
+                    const matchesCategory = card.category.toLowerCase().includes(query) || card.rule.toLowerCase().includes(query);
+                    const matchingItems = card.items.filter(item => 
+                        item.phrase.toLowerCase().includes(query) || item.example.toLowerCase().includes(query)
+                    );
+                    if (matchesCategory) {
+                        matchedCards.push(card);
+                    } else if (matchingItems.length > 0) {
+                        matchedCards.push({ ...card, items: matchingItems });
+                    }
+                });
+            });
+            renderPillarCards(matchedCards);
+        }
+
+        function renderPillarCards(cards) {
+            const container = document.getElementById('pillar-content');
+            if (cards.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-500">No matching grammar rules or examples found.</div>`;
+                return;
+            }
+
+            container.innerHTML = cards.map(card => `
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-lg font-semibold text-zinc-900 dark:text-zinc-100">${card.category}</h3>
+                        </div>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 mb-4 pb-3 border-b border-zinc-100 dark:border-zinc-800 leading-relaxed">
+                            ${card.rule}
+                        </p>
+                        <ul class="space-y-3.5">
+                            ${card.items.map(item => `
+                                <li class="text-sm">
+                                    <div class="font-semibold text-blue-800 dark:text-blue-300 font-mono text-xs bg-blue-50/80 dark:bg-blue-950/50 inline-block px-2 py-0.5 rounded-md mb-1">
+                                        ${item.phrase}
+                                    </div>
+                                    <p class="text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                                        “${item.example}”
+                                    </p>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 7. VIEW 2: DAILY DRILL TIMER & CHECKLIST
+        // ==========================================
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            document.getElementById('timer-display').textContent = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function setTimerDuration(minutes) {
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+            }
+            defaultDurationMinutes = minutes;
+            timerSeconds = minutes * 60;
+            updateTimerDisplay();
+            document.getElementById('timer-status-badge').textContent = "Ready";
+            document.getElementById('timer-toggle-btn').innerHTML = `<span>Start Drill Timer</span>`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            const badge = document.getElementById('timer-status-badge');
+
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btn.innerHTML = `<span>Resume Drill Timer</span>`;
+                badge.textContent = "Paused";
+                badge.className = "px-2.5 py-0.5 text-xs font-medium rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300";
+            } else {
+                isTimerRunning = true;
+                btn.innerHTML = `<span>Pause Timer</span>`;
+                badge.textContent = "In Progress";
+                badge.className = "px-2.5 py-0.5 text-xs font-medium rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300";
+
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        btn.innerHTML = `<span>Start Drill Timer</span>`;
+                        badge.textContent = "Time's Up";
+                        showToast("Drill time complete! Now classify every miss and lucky guess.", "amber");
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerSeconds = defaultDurationMinutes * 60;
+            updateTimerDisplay();
+            document.getElementById('timer-toggle-btn').innerHTML = `<span>Start Drill Timer</span>`;
+            const badge = document.getElementById('timer-status-badge');
+            badge.textContent = "Ready";
+            badge.className = "px-2.5 py-0.5 text-xs font-medium rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300";
+        }
+
+        function updateDrillProgress() {
+            const checkboxes = document.querySelectorAll('.drill-checkbox');
+            const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const total = checkboxes.length;
+            const percent = (checkedCount / total) * 100;
+
+            document.getElementById('drill-progress-bar').style.width = `${percent}%`;
+            document.getElementById('drill-progress-text').textContent = `${checkedCount} / ${total} Completed`;
+
+            if (checkedCount === total) {
+                showToast("Daily drill cycle complete! Great discipline.", "success");
+            }
+        }
+
+        function resetChecklist() {
+            document.querySelectorAll('.drill-checkbox').forEach(cb => cb.checked = false);
+            updateDrillProgress();
+        }
+
+        // ==========================================
+        // 8. VIEW 3: INTERACTIVE PRACTICE SETS
+        // ==========================================
+        function switchPracticePart(partKey) {
+            currentPracticePart = partKey;
+            ['open-cloze', 'word-formation', 'transformations'].forEach(key => {
+                const tab = document.getElementById(`ptab-${key}`);
+                if (key === partKey) {
+                    tab.className = "practice-tab pb-3 text-sm font-semibold tab-active whitespace-nowrap";
+                } else {
+                    tab.className = "practice-tab pb-3 text-sm font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 whitespace-nowrap";
+                }
+            });
+            renderPracticePart(partKey);
+        }
+
+        function renderPracticePart(partKey) {
+            const container = document.getElementById('practice-container');
+            const items = PRACTICE_DATA[partKey];
+
+            let html = items.map((item, idx) => {
+                const savedVal = userAnswers[item.id] || '';
+                const isChecked = checkedItems[item.id];
+                const isCorrect = isChecked ? evaluateAnswer(item, savedVal) : null;
+
+                let borderClass = "border-zinc-200 dark:border-zinc-800";
+                if (isChecked) {
+                    borderClass = isCorrect 
+                        ? "border-emerald-400 dark:border-emerald-700 bg-emerald-50/20 dark:bg-emerald-950/10" 
+                        : "border-red-400 dark:border-red-800 bg-red-50/20 dark:bg-red-950/10";
+                }
+
+                if (partKey === 'open-cloze') {
+                    return `
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border ${borderClass} p-5 shadow-sm transition-all">
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="text-sm sm:text-base leading-relaxed flex-1">
+                                    <span class="font-mono text-xs font-bold text-zinc-400 mr-2">${idx + 1}.</span>
+                                    ${item.before}
+                                    <input type="text" 
+                                        value="${escapeHtml(savedVal)}" 
+                                        oninput="handlePracticeInput('${item.id}', this.value)"
+                                        onkeydown="if(event.key==='Enter') checkSingleItem('${item.id}')"
+                                        placeholder="one word"
+                                        class="mx-1.5 px-3 py-1 w-32 text-center font-semibold text-blue-900 dark:text-blue-200 bg-zinc-50 dark:bg-zinc-800 border-b-2 border-zinc-400 dark:border-zinc-600 focus:border-blue-600 focus:outline-none rounded-t-md">
+                                    ${item.after}
+                                </div>
+                                <button onclick="checkSingleItem('${item.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 transition-colors shrink-0">
+                                    Check
+                                </button>
+                            </div>
+                            ${renderFeedbackBanner(item, isChecked, isCorrect)}
+                        </div>
+                    `;
+                } else if (partKey === 'word-formation') {
+                    return `
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border ${borderClass} p-5 shadow-sm transition-all">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div class="text-sm sm:text-base leading-relaxed flex-1">
+                                    <span class="font-mono text-xs font-bold text-zinc-400 mr-2">${idx + 1}.</span>
+                                    ${item.before}
+                                    <input type="text" 
+                                        value="${escapeHtml(savedVal)}" 
+                                        oninput="handlePracticeInput('${item.id}', this.value)"
+                                        onkeydown="if(event.key==='Enter') checkSingleItem('${item.id}')"
+                                        placeholder="form word"
+                                        class="mx-1.5 px-3 py-1 w-40 text-center font-semibold text-blue-900 dark:text-blue-200 bg-zinc-50 dark:bg-zinc-800 border-b-2 border-zinc-400 dark:border-zinc-600 focus:border-blue-600 focus:outline-none rounded-t-md">
+                                    ${item.after}
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 font-mono text-xs font-bold tracking-wider text-zinc-700 dark:text-zinc-300">
+                                        ${item.root}
+                                    </span>
+                                    <button onclick="checkSingleItem('${item.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 transition-colors">
+                                        Check
+                                    </button>
+                                </div>
+                            </div>
+                            ${renderFeedbackBanner(item, isChecked, isCorrect)}
+                        </div>
+                    `;
+                } else {
+                    // Key-Word Transformations
+                    return `
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border ${borderClass} p-5 shadow-sm transition-all space-y-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <p class="text-sm text-zinc-700 dark:text-zinc-300">
+                                    <span class="font-mono text-xs font-bold text-zinc-400 mr-2">${idx + 1}.</span>
+                                    ${item.original}
+                                </p>
+                                <span class="px-3 py-1 rounded-lg bg-amber-100/80 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 font-mono text-xs font-bold tracking-widest text-amber-900 dark:text-amber-300 shrink-0">
+                                    ${item.keyword}
+                                </span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                                <div class="text-sm sm:text-base font-medium text-zinc-900 dark:text-zinc-100 flex-1 leading-relaxed">
+                                    ${item.prefix}
+                                    <input type="text" 
+                                        value="${escapeHtml(savedVal)}" 
+                                        oninput="handlePracticeInput('${item.id}', this.value)"
+                                        onkeydown="if(event.key==='Enter') checkSingleItem('${item.id}')"
+                                        placeholder="3 to 6 words"
+                                        class="mx-1.5 px-3 py-1 w-56 sm:w-64 text-center font-semibold text-blue-900 dark:text-blue-200 bg-zinc-50 dark:bg-zinc-800 border-b-2 border-zinc-400 dark:border-zinc-600 focus:border-blue-600 focus:outline-none rounded-t-md">
+                                    ${item.suffix}
+                                </div>
+                                <button onclick="checkSingleItem('${item.id}')" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-blue-900 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white transition-colors self-end sm:self-auto shrink-0">
+                                    Check
+                                </button>
+                            </div>
+                            ${renderFeedbackBanner(item, isChecked, isCorrect)}
+                        </div>
+                    `;
+                }
+            }).join('');
+
+            // Add "Check All in Section" bar
+            html += `
+                <div class="flex items-center justify-between pt-2">
+                    <button onclick="resetPracticePart('${partKey}')" class="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 underline">
+                        Clear Section Answers
+                    </button>
+                    <button onclick="checkAllInPart('${partKey}')" class="px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-medium shadow-sm transition-colors">
+                        Check All Answers in Part
+                    </button>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function renderFeedbackBanner(item, isChecked, isCorrect) {
+            if (!isChecked) return '';
+            const statusBadge = isCorrect
+                ? `<span class="font-bold text-emerald-700 dark:text-emerald-400">✓ Correct</span>`
+                : `<span class="font-bold text-red-700 dark:text-red-400">✕ Accepted: ${item.answers.join(' / ')}</span>`;
+
+            return `
+                <div class="mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div class="space-y-1">
+                        <div>${statusBadge}</div>
+                        <p class="text-zinc-600 dark:text-zinc-400">${item.explanation}</p>
+                    </div>
+                    <button onclick="quickLogFromPractice('${item.id}')" class="px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/60 font-medium whitespace-nowrap self-start sm:self-center transition-colors">
+                        + Log to Error/Guess Log
+                    </button>
+                </div>
+            `;
+        }
+
+        function handlePracticeInput(id, val) {
+            userAnswers[id] = val;
+        }
+
+        function evaluateAnswer(item, rawInput) {
+            const cleaned = (rawInput || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            return item.answers.some(ans => ans.toLowerCase() === cleaned);
+        }
+
+        function checkSingleItem(id) {
+            checkedItems[id] = true;
+            updateGlobalScore();
+            renderPracticePart(currentPracticePart);
+        }
+
+        function checkAllInPart(partKey) {
+            PRACTICE_DATA[partKey].forEach(item => {
+                checkedItems[item.id] = true;
+            });
+            updateGlobalScore();
+            renderPracticePart(partKey);
+        }
+
+        function resetPracticePart(partKey) {
+            PRACTICE_DATA[partKey].forEach(item => {
+                delete userAnswers[item.id];
+                delete checkedItems[item.id];
+            });
+            updateGlobalScore();
+            renderPracticePart(partKey);
+        }
+
+        function updateGlobalScore() {
+            let correctTotal = 0;
+            let totalItems = 0;
+            Object.keys(PRACTICE_DATA).forEach(part => {
+                PRACTICE_DATA[part].forEach(item => {
+                    totalItems++;
+                    if (checkedItems[item.id] && evaluateAnswer(item, userAnswers[item.id])) {
+                        correctTotal++;
+                    }
+                });
+            });
+            document.getElementById('practice-score').textContent = `${correctTotal} / ${totalItems}`;
+        }
+
+        function quickLogFromPractice(itemId) {
+            let foundItem = null;
+            Object.keys(PRACTICE_DATA).forEach(part => {
+                const match = PRACTICE_DATA[part].find(i => i.id === itemId);
+                if (match) foundItem = match;
+            });
+            if (!foundItem) return;
+
+            const isCorrect = evaluateAnswer(foundItem, userAnswers[itemId]);
+            const promptText = foundItem.original 
+                ? `${foundItem.prefix} ___ ${foundItem.suffix} [${foundItem.keyword}]`
+                : `${foundItem.before} ___ ${foundItem.after} ${foundItem.root ? `(${foundItem.root})` : ''}`;
+
+            const newEntry = {
+                id: 'log-' + Date.now(),
+                type: isCorrect ? 'Lucky Guess' : 'Miss',
+                category: foundItem.category,
+                prompt: promptText.trim(),
+                answer: foundItem.answers.join(' / '),
+                rule: foundItem.explanation,
+                date: new Date().toLocaleDateString()
+            };
+
+            errorLogItems.unshift(newEntry);
+            saveErrorLog();
+            renderErrorLog();
+            updateLogBadges();
+            showToast(`Added to Error Log as "${newEntry.type}"!`, "success");
+        }
+
+        // ==========================================
+        // 9. VIEW 4: ERROR & LUCKY-GUESS LOG
+        // ==========================================
+        function addErrorLogItem(event) {
+            event.preventDefault();
+            const type = document.querySelector('input[name="entryType"]:checked').value;
+            const category = document.getElementById('log-category').value;
+            const prompt = document.getElementById('log-prompt').value.trim();
+            const answer = document.getElementById('log-answer').value.trim();
+            const rule = document.getElementById('log-rule').value.trim();
+
+            if (!prompt || !answer || !rule) return;
+
+            errorLogItems.unshift({
+                id: 'log-' + Date.now(),
+                type,
+                category,
+                prompt,
+                answer,
+                rule,
+                date: new Date().toLocaleDateString()
+            });
+
+            saveErrorLog();
+            document.getElementById('error-log-form').reset();
+            renderErrorLog();
+            updateLogBadges();
+            showToast("Item logged for spaced review.", "success");
+        }
+
+        function deleteErrorLogItem(id) {
+            errorLogItems = errorLogItems.filter(item => item.id !== id);
+            saveErrorLog();
+            renderErrorLog();
+            updateLogBadges();
+            showToast("Entry removed from log.");
+        }
+
+        function saveErrorLog() {
+            localStorage.setItem('uoe_error_log', JSON.stringify(errorLogItems));
+        }
+
+        function updateLogBadges() {
+            const count = errorLogItems.length;
+            document.getElementById('log-badge').textContent = count;
+            document.getElementById('mob-log-badge').textContent = count;
+        }
+
+        function filterErrorLog(category) {
+            currentLogFilter = category;
+            document.querySelectorAll('.log-filter-btn').forEach(btn => {
+                if (btn.textContent === category) {
+                    btn.className = "log-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900";
+                } else {
+                    btn.className = "log-filter-btn px-3 py-1 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800";
+                }
+            });
+            renderErrorLog();
+        }
+
+        function toggleQuizMode() {
+            isQuizModeHidden = !isQuizModeHidden;
+            const btn = document.getElementById('quiz-mode-btn');
+            if (isQuizModeHidden) {
+                btn.textContent = "Reveal All Answers";
+                btn.className = "px-4 py-2 rounded-xl text-xs font-semibold bg-blue-900 text-white dark:bg-blue-600 transition-colors";
+            } else {
+                btn.textContent = "Hide Answers (Self-Test)";
+                btn.className = "px-4 py-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors";
+            }
+            renderErrorLog();
+        }
+
+        function revealSingleLogItem(id) {
+            const el = document.getElementById(`ans-${id}`);
+            if (el) {
+                el.classList.remove('blur-sm', 'select-none');
+            }
+        }
+
+        function renderErrorLog() {
+            const container = document.getElementById('error-log-list');
+            const filtered = currentLogFilter === 'All' 
+                ? errorLogItems 
+                : errorLogItems.filter(i => i.category === currentLogFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 p-8 text-center">
+                        <p class="text-sm font-medium text-zinc-600 dark:text-zinc-400">No items logged under this filter yet.</p>
+                        <p class="text-xs text-zinc-500 mt-1">Complete a practice set or use the form on the left to record misses and lucky guesses.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const badgeStyle = item.type === 'Miss'
+                    ? 'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-900'
+                    : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-900';
+
+                const blurClass = isQuizModeHidden ? 'blur-sm select-none cursor-pointer' : '';
+
+                return `
+                    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full border ${badgeStyle}">
+                                    ${item.type}
+                                </span>
+                                <span class="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                                    ${item.category}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-[11px] text-zinc-400">${item.date}</span>
+                                <button onclick="deleteErrorLogItem('${item.id}')" title="Retire / Delete item" class="text-zinc-400 hover:text-red-600 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-sm font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+                            ${escapeHtml(item.prompt)}
+                        </p>
+
+                        <div id="ans-${item.id}" onclick="revealSingleLogItem('${item.id}')" title="${isQuizModeHidden ? 'Click to reveal' : ''}" class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/70 border border-zinc-200/70 dark:border-zinc-700/70 transition-all ${blurClass}">
+                            <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-1">
+                                Answer: ${escapeHtml(item.answer)}
+                            </div>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                ${escapeHtml(item.rule)}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
